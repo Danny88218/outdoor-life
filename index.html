@@ -134,4 +134,33 @@ L.tileLayer = function (url, options) {
 <style>
 .leaflet-tile { filter: saturate(1.6) contrast(1.1); }
 </style>
+ <script>
+L.Map.addInitHook(function () {
+  const map = this;
+  let dot, follow = false;
+  const spot = L.control({ position: "topright" });
+  spot.onAdd = function () {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "📍 Where am I";
+    b.style.cssText = "font-size:18px;padding:10px";
+    L.DomEvent.disableClickPropagation(b);
+    b.onclick = () => {
+      follow = true;
+      map.stopLocate();
+      map.locate({ watch: true, enableHighAccuracy: true });
+    };
+    return b;
+  };
+  spot.addTo(map);
+  map.on("locationfound", e => {
+    if (!map.getContainer().isConnected) return map.stopLocate();
+    if (!dot) dot = L.circleMarker(e.latlng,
+      { radius: 9, color: "red", interactive: false }).addTo(map);
+    dot.setLatLng(e.latlng);
+    if (follow) map.setView(e.latlng, 16);
+    follow = false;
+  });
+});
+ </script>
 </body></html>
