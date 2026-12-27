@@ -245,4 +245,49 @@ L.Map.addInitHook(function () {
   });
 });
 </script>
+ <script>
+let ahead = 0;
+const realFetch = window.fetch;
+window.fetch = async (url, opts) => {
+  const end = "&current=wind_speed_10m,wind_direction_10m";
+  if (!ahead || typeof url !== "string" || !url.endsWith(end))
+    return realFetch(url, opts);
+  const hour = ahead;
+  const reply = await realFetch(url.replace(end,
+    "&hourly=wind_speed_10m,wind_direction_10m&forecast_hours=49"),
+    opts);
+  const h = (await reply.json()).hourly;
+  return new Response(JSON.stringify({ current: {
+    wind_speed_10m: h.wind_speed_10m[hour],
+    wind_direction_10m: h.wind_direction_10m[hour] } }));
+};
+L.Map.addInitHook(function () {
+  const map = this;
+  ahead = 0;
+  const c = L.control({ position: "topleft" });
+  c.onAdd = () => {
+    const box = document.createElement("div");
+    box.style.cssText = "background:white;padding:8px;width:170px";
+    const label = document.createElement("b");
+    label.textContent = "Wind: now";
+    const bar = document.createElement("input");
+    bar.type = "range";
+    bar.min = 0;
+    bar.max = 48;
+    bar.value = 0;
+    bar.style.width = "100%";
+    bar.oninput = () => {
+      ahead = Number(bar.value);
+      const when = new Date(Date.now() + ahead * 3600000);
+      label.textContent = ahead ? "Wind: " + when.toLocaleString([],
+        { weekday: "short", hour: "numeric" }) : "Wind: now";
+      map.fire("moveend");
+    };
+    box.append(label, bar);
+    L.DomEvent.disableClickPropagation(box);
+    return box;
+  };
+  c.addTo(map);
+});
+ </script>
 </body></html>
