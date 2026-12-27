@@ -35,4 +35,17 @@ showPanel = function (key) {
         if (wind > 20) score -= 15;
         if (now.getMonth() === 9 || now.getMonth() === 10) score += 10;
         const names = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"];
-        out.innerHTML = "<b>Deer movement guess: " + score + "%</b><br>Wind " + Math.round(wind) + " mph from the " + names[Math.round(from / 45) % 8] + '<br>Your scent blows this way: <span style="displa
+                out.innerHTML = "<b>Deer movement guess: " + score + "%</b><br>Wind " + Math.round(wind) + " mph from the " + names[Math.round(from / 45) % 8] + '<br>Your scent blows this way: <span style="display:inline-block;font-size:40px;transform:rotate(' + (from + 180) + 'deg)">↑</span>';
+      } catch (e) { out.textContent = "Could not load. Try again."; }
+    };
+  }
+
+  if (window.L) return start();
+  const css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
+  const js = document.createElement("script");
+  js.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+  js.onload = start;
+  document.head.append(css, js);
+};
