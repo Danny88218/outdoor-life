@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#263d2d">
+<title>Outdoor Life</title>
+<style>
+:root{--forest:#263d2d;--deep:#192b20;--moss:#526b4d;--tan:#d6c29a;--cream:#f4efdf;--paper:#fffdf6;--ink:#263329;--muted:#6f796c;--line:#e5e0d1}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--forest);color:var(--cream);padding:22px 18px 18px;border-bottom:5px solid var(--tan)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:12px;background:var(--tan);color:var(--forest);display:grid;place-items:center;font-size:25px}
+h1{font-family:Georgia,serif;font-size:25px;letter-spacing:1.2px;margin:0}.tag{font-size:10px;letter-spacing:2px;color:var(--tan);margin-top:3px}
+main{max-width:760px;margin:auto;padding:18px 14px 95px}.welcome{background:linear-gradient(120deg,#344e38,#1e3425);color:var(--cream);padding:20px;border-radius:16px;margin-bottom:18px}
+.welcome h2{font: bold 25px Georgia,serif;margin:0 0 7px}.welcome p{margin:0;color:#e3d9c2;font-size:14px;line-height:1.5}
+.section-title{font: bold 20px Georgia,serif;margin:22px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 13px;text-align:left;min-height:112px;color:var(--ink);cursor:pointer}
+.tile:active,.nav button:active{transform:scale(.98)}.emoji{font-size:27px;display:block;margin-bottom:9px}.tile strong{display:block;font-size:15px}.tile small{color:var(--muted);font-size:12px}
+.panel{display:none;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:16px;margin-top:18px}.panel.active{display:block}
+.panel h2{font: bold 22px Georgia,serif;margin:0 0 8px}.sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+label{font-size:13px;font-weight:650;display:block;margin:12px 0 5px}input,textarea,select{width:100%;padding:12px;border:1px solid #cfcbbd;border-radius:9px;background:white;font:inherit;color:var(--ink)}textarea{min-height:75px;resize:vertical}
+.primary,.secondary{border:0;border-radius:10px;padding:12px 15px;font-weight:700;cursor:pointer;margin-top:12px}.primary{background:var(--forest);color:white}.secondary{background:#e9e3d2;color:var(--forest)}.entry{padding:12px 0;border-top:1px solid var(--line)}.entry strong{display:block}.entry small{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:10px 0}
+.notice{background:#eee8d7;padding:11px;border-radius:10px;font-size:12px;line-height:1.45;color:#4c584a;margin-top:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px max(8px,env(safe-area-inset-bottom));z-index:5}
+.nav button{background:none;border:0;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center;padding:5px 10px;cursor:pointer}.nav span{font-size:20px}.nav button.selected{color:var(--forest);font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 0}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">🌲</div><div><h1>OUTDOOR LIFE</h1><div class="tag">MADE FOR THE OUTDOORS</div></div></div></header>
+<main>
+<section id="home">
+ <div class="welcome"><h2>Adventure starts here.</h2><p>Your outdoor life, all in one place. Keep your catches, sightings, gear, and projects organized.</p></div>
+ <div class="section-title">Explore the outdoors</div>
+ <div class="grid">
+  <button class="tile" onclick="showPanel('fishing')"><span class="emoji">🎣</span><strong>Fishing</strong><small>Log your catches</small></button>
+  <button class="tile" onclick="showPanel('hunting')"><span class="emoji">🦌</span><strong>Hunting</strong><small>Record sightings</small></button>
+  <button class="tile" onclick="showPanel('weather')"><span class="emoji">🌤️</span><strong>Weather</strong><small>Weather tools coming soon</small></button>
+  <button class="tile" onclick="showPanel('gear')"><span class="emoji">🧰</span><strong>Gear Locker</strong><small>Track your equipment</small></button>
+  <button class="tile" onclick="showPanel('woodworking')"><span class="emoji">🪵</span><strong>Woodworking</strong><small>Track your projects</small></button>
+  <button class="tile" onclick="showPanel('camping')"><span class="emoji">⛺</span><strong>Camping</strong><small>Make a packing list</small></button>
+  <button class="tile" onclick="showPanel('maps')"><span class="emoji">🗺️</span><strong>Maps & GPS</strong><small>Save places by name</small></button>
+  <button class="tile" onclick="showPanel('wildlife')"><span class="emoji">🐾</span><strong>Wildlife ID</strong><small>Record what you see</small></button>
+ </div>
+</section>
+<section id="feature" class="panel">
+ <button class="secondary" onclick="goHome()">← Back home</button>
+ <h2 id="featureTitle">Section</h2><p class="sub" id="featureDesc"></p>
+ <div id="formArea"></div><div class="section-title">Your saved entries</div><div id="entries"></div>
+</section>
+<footer>OUTDOOR LIFE · GET OUT THERE</footer>
+</main>
+<nav class="nav">
+ <button class="selected" onclick="goHome()" id="navHome"><span>⌂</span>Home</button>
+ <button onclick="showPanel('maps')" id="navMaps"><span>🗺️</span>Maps</button>
+ <button onclick="showPanel('fishing')" id="navAdd"><span>＋</span>Add</button>
+ <button onclick="showPanel('gear')" id="navGear"><span>▣</span>Gear</button>
+ <button onclick="showPanel('wildlife')" id="navWildlife"><span>🐾</span>Wildlife</button>
+</nav>
+<script>
+const configs={
+ fishing:{title:"Fishing Journal",desc:"Keep a record of the fish you catch.",fields:[["Species","text","Example: Crappie"],["Where","text","Lake or pond name"],["Date","date",""],["Notes","textarea","Bait, conditions, or other notes"]]},
+ hunting:{title:"Hunting Journal",desc:"Record wildlife sightings and outdoor observations.",fields:[["Animal or species","text","Example: Whitetail deer"],["Area","text","General area name"],["Date","date",""],["Notes","textarea","What did you observe?"]]},
+ gear:{title:"Gear Locker",desc:"Keep track of your outdoor equipment.",fields:[["Item","text","Example: Fishing rod"],["Category","select","Fishing,Hunting,Camping,Tools,Other"],["Notes","textarea","Brand, model, or where you store it"]]},
+ woodworking:{title:"Woodworking Projects",desc:"Keep your workshop ideas and projects organized.",fields:[["Project name","text","Example: Cedar birdhouse"],["Status","select","Idea,Planning,In progress,Finished"],["Notes","textarea","Materials or next steps"]]},
+ camping:{title:"Camping Checklist",desc:"Make a list of things to bring.",fields:[["Item","text","Example: Sleeping bag"],["Packed?","select","Not yet,Packed"],["Notes","textarea","Optional details"]]},
+ maps:{title:"Saved Places",desc:"Save a place by its name or a general description. Location sharing is not enabled in this starter version.",fields:[["Place name","text","Example: Favorite fishing pond"],["Type","select","Fishing,Hunting,Camping,Hiking,Other"],["Notes","textarea","Keep private details out of shared notes"]]},
+ wildlife:{title:"Wildlife Journal",desc:"Record animals, tracks, and signs you observe. Confirm identifications with a reliable field guide.",fields:[["What did you see?","text","Animal, bird, track, or sign"],["Where","text","General area"],["Date","date",""],["Notes","textarea","Describe colors, size, behavior, or habitat"]]},
+ weather:{title:"Weather",desc:"Live local forecasts will be added in a later version.",fields:[]}
+};
+let current="";
+function getData(){try{return JSON.parse(localStorage.getItem("outdoorLifeEntries")||"{}")}catch(e){return {}}}
+function saveData(data){localStorage.setItem("outdoorLifeEntries",JSON.stringify(data))}
+function showPanel(key){
+ current=key;document.getElementById("home").style.display="none";document.getElementById("feature").classList.add("active");
+ const c=configs[key];document.getElementById("featureTitle").textContent=c.title;document.getElementById("featureDesc").textContent=c.desc;
+ const area=document.getElementById("formArea");
+ if(!c.fields.length){area.innerHTML='<div class="notice">Weather connection is not set up yet. In a later step, we can add a live forecast for a location you choose.</div>';document.getElementById("entries").innerHTML="";setNav(key);return}
+ area.innerHTML='<form id="entryForm">'+c.fields.map((f,i)=>{let id="f"+i;if(f[1]==="select")return `<label for="${id}">${f[0]}</label><select id="${id}">${f[2].split(",").map(x=>`<option>${x}</option>`).join("")}</select>`;if(f[1]==="textarea")return `<label for="${id}">${f[0]}</label><textarea id="${id}" placeholder="${f[2]}"></textarea>`;return `<label for="${id}">${f[0]}</label><input id="${id}" type="${f[1]}" placeholder="${f[2]}">`}).join("")+'<button class="primary" type="submit">Save entry</button></form>';
+ document.getElementById("entryForm").addEventListener("submit",e=>{e.preventDefault();let values=c.fields.map((f,i)=>document.getElementById("f"+i).value.trim());if(!values[0]){alert("Please fill in the first field.");return}let data=getData();data[key]=data[key]||[];data[key].unshift({values,created:new Date().toLocaleDateString()});saveData(data);e.target.reset();renderEntries(key)});
+ renderEntries(key);setNav(key);
+}
+function renderEntries(key){let list=(getData()[key]||[]);document.getElementById("entries").innerHTML=list.length?list.map(x=>'<div class="entry"><strong>'+escapeHtml(x.values[0])+'</strong><small>'+escapeHtml(x.created)+'</small><div>'+x.values.slice(1).filter(Boolean).map(escapeHtml).join(" · ")+'</div></div>').join(""):'<div class="empty">Nothing saved here yet. Add your first entry above.</div>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function goHome(){document.getElementById("home").style.display="block";document.getElementById("feature").classList.remove("active");current="";setNav("home")}
+function setNav(key){document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("selected"));let id={home:"navHome",maps:"navMaps",fishing:"navAdd",gear:"navGear",wildlife:"navWildlife"}[key];if(id)document.getElementById(id).classList.add("selected")}
+</script>
+</body></html>
