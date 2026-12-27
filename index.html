@@ -123,10 +123,11 @@ src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js">
 <script>
 const oldTiles = L.tileLayer;
 L.tileLayer = function (url, options) {
-  if (url.includes("openstreetmap")) {
-    url = "https://basemap.nationalmap.gov/arcgis/rest/services/" +
-      "USGSImageryTopo/MapServer/tile/{z}/{y}/{x}";
-    options = { attribution: "USGS", maxNativeZoom: 16 };
+    if (url.includes("openstreetmap") || url.includes("nationalmap")) {
+    url = "https://server.arcgisonline.com/ArcGIS/rest/services/" +
+      "World_Imagery/MapServer/tile/{z}/{y}/{x}";
+    options = { attribution: "Esri", maxNativeZoom: 18 };
+    }
   }
   return oldTiles(url, options);
 };
