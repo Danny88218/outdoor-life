@@ -12,7 +12,20 @@ showPanel = function (key) {
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap contributors" }).addTo(map);
     map.locate({ setView: true, maxZoom: 14 });
     let stands = JSON.parse(localStorage.getItem("deerStands") || "[]");
-    const pin = p => L.circleMarker(p).bindPopup("Stand").addTo(map);
+        const pin = p => {
+      const dot = L.circleMarker(p, {
+        radius: 12,
+        bubblingMouseEvents: false
+      }).addTo(map);
+      const del = document.createElement("button");
+      del.textContent = "Delete stand";
+      del.onclick = () => {
+        stands.splice(stands.indexOf(p), 1);
+        localStorage.setItem("deerStands", JSON.stringify(stands));
+        dot.remove();
+      };
+      dot.bindPopup(del);
+    };
     stands.forEach(pin);
     map.on("click", e => {
       const p = [e.latlng.lat, e.latlng.lng];
