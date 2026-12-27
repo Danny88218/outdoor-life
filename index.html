@@ -95,7 +95,26 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
 <script src="weather.js"></script>
  <script src="fishmap.js"></script>
 <script src="deer.js?v=2"></script>
- <a href="https://www.amazon.com/s?k=hunting+and+fishing+gear"
+ <style>
+#more { position:fixed; right:16px; bottom:100px;
+  z-index:2000; font-size:24px; text-align:right; }
+#more summary, #more a { display:block;
+  background:#263d2e; color:white; padding:16px 20px;
+  border-radius:12px; margin-top:8px;
+  text-decoration:none; }
+#more summary { list-style:none; font-weight:bold; }
+</style>
+<details id="more">
+<summary>☰ Menu</summary>
+<a href="https://www.amazon.com/s?k=hunting+and+fishing+gear"
+  target="_blank">🛒 Shop</a>
+<a href="https://www.basspro.com"
+  target="_blank">🎣 Bass Pro</a>
+<a href="https://www.iowadnr.gov/weekly-fishing-report"
+  target="_blank">🐟 Iowa Fishing</a>
+<a href="https://www.iowadnr.gov/Hunting"
+  target="_blank">🦌 Iowa Hunting</a>
+</details>
   target="_blank"
   style="position:fixed; right:16px; bottom:100px; z-index:2000;
   background:#263d2e; color:white; padding:12px 18px;
