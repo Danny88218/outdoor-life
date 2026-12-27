@@ -74,4 +74,20 @@ showPanel = function (key) {
       const url = "https://overpass-api.de/api/interpreter?data=";
       const data = await (await fetch(url + encodeURIComponent(q))).json();
       data.elements.forEach(r => {
-        const p = r.
+              const p = r.center || r;
+        L.marker([p.lat, p.lon]).bindPopup("Boat ramp").addTo(map);
+      });
+      note.textContent = data.elements.length + " ramps found.";
+    };
+  }
+
+  if (window.L) return start();
+  const site = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/";
+  const css = make("link");
+  css.rel = "stylesheet";
+  css.href = site + "leaflet.min.css";
+  const js = make("script");
+  js.src = site + "leaflet.min.js";
+  js.onload = start;
+  document.head.append(css, js);
+};
