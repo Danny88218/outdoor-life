@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#263d2d">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Outdoor Life">
 <title>Outdoor Life</title>
 <style>
 :root{--forest:#263d2d;--deep:#192b20;--moss:#526b4d;--tan:#d6c29a;--cream:#f4efdf;--paper:#fffdf6;--ink:#263329;--muted:#6f796c;--line:#e5e0d1}
@@ -12,13 +17,13 @@ header{background:var(--forest);color:var(--cream);padding:22px 18px 18px;border
 .brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:12px;background:var(--tan);color:var(--forest);display:grid;place-items:center;font-size:25px}
 h1{font-family:Georgia,serif;font-size:25px;letter-spacing:1.2px;margin:0}.tag{font-size:10px;letter-spacing:2px;color:var(--tan);margin-top:3px}
 main{max-width:760px;margin:auto;padding:18px 14px 95px}.welcome{background:linear-gradient(120deg,#344e38,#1e3425);color:var(--cream);padding:20px;border-radius:16px;margin-bottom:18px}
-.welcome h2{font: bold 25px Georgia,serif;margin:0 0 7px}.welcome p{margin:0;color:#e3d9c2;font-size:14px;line-height:1.5}
-.section-title{font: bold 20px Georgia,serif;margin:22px 2px 12px}
+.welcome h2{font:bold 25px Georgia,serif;margin:0 0 7px}.welcome p{margin:0;color:#e3d9c2;font-size:14px;line-height:1.5}
+.section-title{font:bold 20px Georgia,serif;margin:22px 2px 12px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .tile{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 13px;text-align:left;min-height:112px;color:var(--ink);cursor:pointer}
 .tile:active,.nav button:active{transform:scale(.98)}.emoji{font-size:27px;display:block;margin-bottom:9px}.tile strong{display:block;font-size:15px}.tile small{color:var(--muted);font-size:12px}
 .panel{display:none;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:16px;margin-top:18px}.panel.active{display:block}
-.panel h2{font: bold 22px Georgia,serif;margin:0 0 8px}.sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+.panel h2{font:bold 22px Georgia,serif;margin:0 0 8px}.sub{font-size:13px;color:var(--muted);margin:0 0 14px}
 label{font-size:13px;font-weight:650;display:block;margin:12px 0 5px}input,textarea,select{width:100%;padding:12px;border:1px solid #cfcbbd;border-radius:9px;background:white;font:inherit;color:var(--ink)}textarea{min-height:75px;resize:vertical}
 .primary,.secondary{border:0;border-radius:10px;padding:12px 15px;font-weight:700;cursor:pointer;margin-top:12px}.primary{background:var(--forest);color:white}.secondary{background:#e9e3d2;color:var(--forest)}.entry{padding:12px 0;border-top:1px solid var(--line)}.entry strong{display:block}.entry small{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:10px 0}
 .notice{background:#eee8d7;padding:11px;border-radius:10px;font-size:12px;line-height:1.45;color:#4c584a;margin-top:12px}
@@ -85,5 +90,6 @@ function renderEntries(key){let list=(getData()[key]||[]);document.getElementByI
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function goHome(){document.getElementById("home").style.display="block";document.getElementById("feature").classList.remove("active");current="";setNav("home")}
 function setNav(key){document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("selected"));let id={home:"navHome",maps:"navMaps",fishing:"navAdd",gear:"navGear",wildlife:"navWildlife"}[key];if(id)document.getElementById(id).classList.add("selected")}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.log("Service worker registration failed",err)))}
 </script>
 </body></html>
