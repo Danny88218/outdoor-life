@@ -163,4 +163,41 @@ L.Map.addInitHook(function () {
   });
 });
  </script>
+ <style>
+.wind { position:absolute; inset:0; z-index:450; overflow:hidden;
+  pointer-events:none; color:white; text-shadow:0 0 4px black; }
+.wind i { position:absolute; font:bold 34px sans-serif; }
+.wind i span { display:block; animation:blow 1.5s linear infinite; }
+.wind b { position:absolute; left:8px; bottom:8px; font-size:18px; }
+@keyframes blow { from { transform:translateY(25px); opacity:0; }
+  50% { opacity:1; } to { transform:translateY(-25px); opacity:0; } }
+</style>
+<script>
+L.Map.addInitHook(function () {
+  const map = this, layer = document.createElement("div");
+  let timer;
+  layer.className = "wind";
+  map.getContainer().append(layer);
+  map.on("moveend", () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const c = map.getCenter().wrap();
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=" +
+        c.lat + "&longitude=" + c.lng + "&wind_speed_unit=mph" +
+        "&current=wind_speed_10m,wind_direction_10m";
+      try {
+        const w = (await (await fetch(url)).json()).current;
+        const turn = w.wind_direction_10m + 180;
+        let html = "";
+        for (let x = 15; x < 90; x += 30)
+          for (let y = 20; y < 90; y += 25)
+            html += '<i style="left:' + x + '%;top:' + y +
+              '%;transform:rotate(' + turn + 'deg)"><span>↑</span></i>';
+        layer.innerHTML = html + "<b>💨 " +
+          Math.round(w.wind_speed_10m) + " mph</b>";
+      } catch (e) { layer.textContent = ""; }
+    }, 800);
+  });
+});
+</script>
 </body></html>
