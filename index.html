@@ -92,4 +92,5 @@ function goHome(){document.getElementById("home").style.display="block";document
 function setNav(key){document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("selected"));let id={home:"navHome",maps:"navMaps",fishing:"navAdd",gear:"navGear",wildlife:"navWildlife"}[key];if(id)document.getElementById(id).classList.add("selected")}
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.log("Service worker registration failed",err)))}
 </script>
+<script src="weather.js"></script>
 </body></html>
