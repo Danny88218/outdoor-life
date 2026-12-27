@@ -200,4 +200,49 @@ L.Map.addInitHook(function () {
   });
 });
 </script>
+ <style>
+.big { position:fixed !important; inset:0;
+  height:100% !important; z-index:1500; }
+</style>
+<script>
+L.Map.addInitHook(function () {
+  const map = this, box = map.getContainer();
+  let start, line;
+  function add(text, tap) {
+    const c = L.control({ position: "topright" });
+    c.onAdd = () => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = text;
+      b.style.cssText = "font-size:18px;padding:10px";
+      L.DomEvent.disableClickPropagation(b);
+      b.onclick = () => tap(b);
+      return b;
+    };
+    c.addTo(map);
+  }
+  add("⛶ Full screen", () => {
+    box.classList.toggle("big");
+    map.invalidateSize();
+  });
+  add("📏 Measure", b => {
+    if (start) {
+      line.remove();
+      start = null;
+      b.textContent = "📏 Measure";
+      return;
+    }
+    start = map.getCenter();
+    line = L.polyline([start, start], { color: "yellow" }).addTo(map);
+    b.textContent = "Drag map: 0 yds";
+    map.on("move", () => {
+      if (!start) return;
+      const end = map.getCenter();
+      line.setLatLngs([start, end]);
+      b.textContent = Math.round(map.distance(start, end) * 1.0936) +
+        " yds (tap to stop)";
+    });
+  });
+});
+</script>
 </body></html>
